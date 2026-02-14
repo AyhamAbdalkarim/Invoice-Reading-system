@@ -1,0 +1,18 @@
+{
+  "vendor_name": "17 .5uU0 :",
+  "invoice_number": null,
+  "date": null,
+  "currency": null,
+  "subtotal": null,
+  "tax_amount": 104.0,
+  "total_discount": null,
+  "grand_total": null,
+  "items": [],
+  "notes": "OCR confidence: 44.5%",
+  "_meta": {
+    "source_file": "20260214_083530_ac6d9896.jpeg",
+    "ai_model": "Tesseract OCR",
+    "ocr_confidence": 44.5,
+    "extracted_at": "2026-02-14T11:43:06.991924"
+  }
+}

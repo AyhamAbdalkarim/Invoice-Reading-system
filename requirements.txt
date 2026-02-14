@@ -1,0 +1,29 @@
+# ── Core Framework ───────────────────────────────────────
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-multipart>=0.0.6
+
+# ── OCR ──────────────────────────────────────────────────
+pytesseract>=0.3.10
+Pillow>=10.2.0
+
+# ── Image Processing ────────────────────────────────────
+opencv-python-headless>=4.9.0
+numpy>=1.26.0
+
+# ── PDF Processing (install at least one) ────────────────
+pdf2image>=1.17.0
+PyMuPDF>=1.23.0
+
+# ── LLM (optional — only needed if LLM_ENABLED=true) ────
+# openai>=1.10.0
+
+# ── AI Vision (Ollama local inference) ────────────────────
+requests>=2.31.0
+
+# ── Utilities ────────────────────────────────────────────
+python-dotenv>=1.0.0
+
+

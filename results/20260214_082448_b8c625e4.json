@@ -1,0 +1,18 @@
+{
+  "vendor_name": "« a",
+  "invoice_number": null,
+  "date": "15-01-2026",
+  "currency": "JOD",
+  "subtotal": null,
+  "tax_amount": null,
+  "total_discount": null,
+  "grand_total": null,
+  "items": [],
+  "notes": "OCR confidence: 40.9%",
+  "_meta": {
+    "source_file": "20260214_082448_b8c625e4.pdf",
+    "ai_model": "Tesseract OCR",
+    "ocr_confidence": 40.9,
+    "extracted_at": "2026-02-14T11:28:04.022713"
+  }
+}

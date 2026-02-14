@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Read System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- ═══════ HEADER ═══════ -->
+    <header>
+        <div class="logo">
+            <div class="logo-icon">📄</div>
+            <div>
+                <h1>Invoice Read System</h1>
+                <div class="subtitle">AI-powered invoice data extraction</div>
+            </div>
+        </div>
+        <div id="health-badge" class="health-badge fail">
+            <span class="dot"></span> Checking...
+        </div>
+    </header>
+
+    <!-- ═══════ MAIN LAYOUT ═══════ -->
+    <div class="main-grid">
+
+        <!-- ── Left: Upload Panel ────────────────────────── -->
+        <div class="left-panel">
+            <div class="card">
+                <div class="card-title"><span class="icon">📤</span> Upload Invoice</div>
+
+                <div id="upload-zone" class="upload-zone">
+                    <div class="upload-icon">☁️</div>
+                    <h3>Drop your invoice here</h3>
+                    <p>or click to browse files</p>
+                    <div class="formats">
+                        <span class="format-tag">PDF</span>
+                        <span class="format-tag">JPG</span>
+                        <span class="format-tag">PNG</span>
+                        <span class="format-tag">JPEG</span>
+                        <span class="format-tag">TIFF</span>
+                        <span class="format-tag">BMP</span>
+                    </div>
+                    <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.pdf,.tiff,.bmp">
+                </div>
+
+                <div id="file-preview" class="file-preview">
+                    <div class="file-icon">📎</div>
+                    <div class="file-info">
+                        <div id="file-name" class="file-name"></div>
+                        <div id="file-size" class="file-size"></div>
+                    </div>
+                    <button id="remove-file" class="remove-btn" title="Remove file">✕</button>
+                </div>
+
+                <button id="extract-btn" class="btn btn-primary" disabled>
+                    <span class="spinner" id="extract-spinner"></span>
+                    <span id="extract-btn-text">Extract Invoice Data</span>
+                </button>
+            </div>
+
+            <!-- Previous results -->
+            <div class="card mt-4">
+                <div class="card-title"><span class="icon">📁</span> Previous Results</div>
+                <div id="results-history" style="max-height:260px;overflow-y:auto">
+                    <div style="color:var(--text-muted);font-size:.84rem">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Right: Results Panel ──────────────────────── -->
+        <div class="right-panel">
+
+            <!-- Empty state -->
+            <div id="empty-state" class="card empty-state">
+                <div class="empty-icon">🔍</div>
+                <h3>No results yet</h3>
+                <p>Upload an invoice and the AI will read it and generate a JSON file.<br>
+                The extracted data will be displayed as tables below.</p>
+            </div>
+
+            <!-- Results (hidden initially) -->
+            <div id="results-panel">
+
+                <!-- Status bar -->
+                <div class="card" style="padding:16px 20px">
+                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+                        <div style="display:flex;align-items:center;gap:12px">
+                            <span id="result-status" class="result-status success"></span>
+                            <span style="font-size:.84rem;color:var(--text-muted)" id="result-message"></span>
+                        </div>
+                        <div class="result-meta">
+                            <span>📄 <span id="result-filename"></span></span>
+                            <span>⏱ <span id="result-time"></span></span>
+                            <span>🤖 <span id="result-model"></span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice Summary Table -->
+                <div class="card">
+                    <div class="card-title"><span class="icon">📋</span> Invoice Summary</div>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="summary-table">
+                            <thead>
+                                <tr>
+                                    <th>Field</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summary-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Items Table -->
+                <div class="card">
+                    <div class="card-title"><span class="icon">📦</span> Line Items</div>
+                    <div id="items-empty" class="no-items">No line items detected</div>
+                    <div id="items-table-wrap" class="table-wrapper hidden">
+                        <table class="data-table" id="items-table">
+                            <thead id="items-head"></thead>
+                            <tbody id="items-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="items-count" style="margin-top:8px;font-size:.82rem;color:var(--text-muted)"></div>
+                </div>
+
+                <!-- Totals Table -->
+                <div class="card">
+                    <div class="card-title"><span class="icon">💰</span> Totals & Tax</div>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="totals-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th style="text-align:right">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="totals-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Raw JSON viewer -->
+                <div class="card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+                        <div class="card-title" style="margin:0"><span class="icon">📋</span> Raw JSON</div>
+                        <div style="display:flex;gap:8px">
+                            <button id="json-toggle" class="btn btn-ghost btn-sm" onclick="toggleJson()">Show</button>
+                            <button class="btn btn-ghost btn-sm" onclick="downloadJson()">Download JSON</button>
+                        </div>
+                    </div>
+                    <pre id="json-content" class="json-viewer" style="display:none"></pre>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Processing overlay -->
+<div id="processing-overlay" class="processing-overlay">
+    <div class="processing-card">
+        <div class="processing-spinner"></div>
+        <h3>AI Reading Invoice</h3>
+        <p id="processing-status">Analyzing image with vision model...</p>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

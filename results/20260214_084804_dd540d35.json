@@ -1,0 +1,47 @@
+{
+  "vendor_name": null,
+  "vendor_address": null,
+  "vendor_phone": null,
+  "invoice_number": null,
+  "date": null,
+  "currency": "JOD",
+  "items": [
+    {
+      "name": "Waterprof Red pes",
+      "barcode": null,
+      "quantity": 1,
+      "unit_price": 222.9,
+      "total": 222.9
+    },
+    {
+      "name": "Discount",
+      "barcode": null,
+      "quantity": 1,
+      "unit_price": -500.0,
+      "total": -500.0
+    },
+    {
+      "name": "Total Savings",
+      "barcode": null,
+      "quantity": 1,
+      "unit_price": -178.0,
+      "total": -178.0
+    }
+  ],
+  "subtotal": 222.9,
+  "total_discount": -500.0,
+  "tax_rate": null,
+  "tax_amount": 178.0,
+  "net_amount": 164.9,
+  "grand_total": 164.9,
+  "number_of_items": 3,
+  "total_savings": -500.0,
+  "payment_method": null,
+  "notes": null,
+  "_meta": {
+    "source_file": "20260214_084804_dd540d35.jpeg",
+    "ai_model": "qwen2.5:3b",
+    "extraction_method": "OCR + AI text analysis",
+    "extracted_at": "2026-02-14T11:48:45.620606"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "vendor_name": null,
+  "vendor_address": null,
+  "vendor_phone": null,
+  "invoice_number": "any lle Ay pall Led Ay pall Aya",
+  "date": "15-01-2026",
+  "currency": "JOD",
+  "items": [
+    {
+      "name": "hgh",
+      "barcode": null,
+      "quantity": 1,
+      "unit_price": 1652.29,
+      "total": 8.405
+    }
+  ],
+  "subtotal": 3656.25,
+  "total_discount": 504.31,
+  "tax_rate": "16%",
+  "tax_amount": 3,
+  "net_amount": 3,
+  "grand_total": 3,
+  "number_of_items": 2,
+  "total_savings": null,
+  "payment_method": null,
+  "notes": null,
+  "_meta": {
+    "source_file": "20260214_084545_60a43e19.pdf",
+    "ai_model": "qwen2.5:3b",
+    "extraction_method": "OCR + AI text analysis",
+    "extracted_at": "2026-02-14T11:46:25.822679"
+  }
+}
